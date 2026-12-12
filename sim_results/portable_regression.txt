@@ -1,0 +1,30 @@
+Portable RTL regression log - AMBA_AXI4_Lite_UVM
+Date: 2026-12-12
+Command: python scripts/run_portable.py --output out
+Simulator: Icarus Verilog version 13.0 (stable) (v13_0)
+Runtime: Icarus Verilog runtime version 13.0 (stable) (v13_0)
+Host: Windows 11 (local run, not CI)
+Status: PASS
+
+Source SHA-256:
+  rtl/axi4_lite_slave.sv  fa1911fbe2acff0bc04daf2fd06f62dac8167b3f2e64a5947c30970629e16004
+  tb/register_bank_tb.sv  e8bec90f6095263e0abd6be5923d9dfac78d28ff9f3f4b5809ef7e43f92abe3b
+  scripts/run_portable.py  e5bc0fe776d75642bf9c7038108d6d339bd73aaa2ea46217c1c44db1ccacd4aa
+
+Runner output:
+  REGISTER_DEMO enable=1 period=250 sample_shadow=42
+  BLOCK_PASS writes=191 reads=133 checks=1201 expected_slverr=4 aw_first=39 w_first=33 bstall=395 rstall=343 collisions=12
+  tb/register_bank_tb.sv:215: $finish called at 20210000 (1ps)
+  MUTATION_DETECTED exit=1 checker=register data
+  Evidence: out/result.json
+
+Per-step logs (exit code, file, content):
+--- compile.txt exit=0
+  (no output)
+--- run.txt exit=0
+  REGISTER_DEMO enable=1 period=250 sample_shadow=42
+  BLOCK_PASS writes=191 reads=133 checks=1201 expected_slverr=4 aw_first=39 w_first=33 bstall=395 rstall=343 collisions=12
+  tb/register_bank_tb.sv:215: $finish called at 20210000 (1ps)
+--- mutation.txt exit=1 kind=checker-negative-control
+  FATAL: tb/register_bank_tb.sv:27: CHECK_FAILED register data addr=00
+         Time: 310000  Scope: register_bank_tb.require

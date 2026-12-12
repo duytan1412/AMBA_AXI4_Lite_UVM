@@ -29,3 +29,8 @@ GEMINI.md
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local run output and build artifacts
+out/
+*.vvp
+__pycache__/
